@@ -1,0 +1,13 @@
+services:
+  agentos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentos-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped
