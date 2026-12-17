@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentOS — Autonomous AI Agent Operating System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="19" r="2.5"></circle>
+            <circle cx="19" cy="19" r="2.5"></circle>
+            <line x1="10.8" y1="7.2" x2="6.2" y2="16.8"></line>
+            <line x1="13.2" y1="7.2" x2="17.8" y2="16.8"></line>
+            <line x1="7.5" y1="19" x2="16.5" y2="19"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">AgentOS</h1>
+          <span class="status-pill online">
+            <span class="dot"></span> System Online
+          </span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="sidebarNav">
+        <button class="nav-item active" data-view="Overview">
+          <span class="nav-icon">⊞</span> Overview
+        </button>
+        <button class="nav-item" data-view="My Agents">
+          <span class="nav-icon">◈</span> My Agents
+        </button>
+        <button class="nav-item" data-view="Workflows">
+          <span class="nav-icon">⑂</span> Workflows
+        </button>
+        <button class="nav-item" data-view="Tasks">
+          <span class="nav-icon">☑</span> Tasks
+        </button>
+        <button class="nav-item" data-view="Memory & Knowledge">
+          <span class="nav-icon">⛁</span> Memory &amp; Knowledge
+        </button>
+        <button class="nav-item" data-view="Approvals">
+          <span class="nav-icon">✓</span> Approvals
+          <span class="nav-badge" id="navApprovalCount">1</span>
+        </button>
+        <button class="nav-item" data-view="Logs & Monitoring">
+          <span class="nav-icon">≡</span> Logs &amp; Monitoring
+        </button>
+        <button class="nav-item" data-view="Settings">
+          <span class="nav-icon">⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-primary full-width" id="createAgentBtn">
+          <span>+</span> Create Agent
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Greeting Header -->
+      <header class="top-header">
+        <div class="greeting-row">
+          <h2 id="greetingText">Good afternoon!</h2>
+          <span class="header-meta-pill">
+            <span class="dot green"></span> System Online &bull; <span id="workflowMetaCount">1 Active Workflow</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Objective Input Card -->
+      <section class="card prompt-card">
+        <label for="objectiveInput" class="prompt-label">What would you like your agents to accomplish?</label>
+        <textarea
+          id="objectiveInput"
+          rows="3"
+          placeholder="Enter your objective here... e.g., Generate a secure FastAPI e-commerce backend with authentication"
+        ></textarea>
+        <div class="prompt-actions">
+          <div class="attach-group">
+            <input type="file" id="fileInput" hidden />
+            <button type="button" class="btn-secondary" id="attachBtn">+ Attach file</button>
+            <span class="attached-filename" id="attachedFileName"></span>
+          </div>
+          <button type="button" class="btn-primary" id="runWorkflowBtn">Run Workflow &rarr;</button>
+        </div>
+      </section>
+
+      <!-- 3 KPI Cards -->
+      <section class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Active Agents</span>
+          </div>
+          <div class="kpi-value" id="activeAgentsCount">06</div>
+          <div class="kpi-subtext">
+            <span class="dot green"></span> All systems operational
+          </div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Running Tasks</span>
+            <span class="pill blue">In progress</span>
+          </div>
+          <div class="kpi-value" id="runningTasksCount">02</div>
+          <div class="kpi-subtext">In progress</div>
+        </div>
+
+        <div class="card kpi-card warning-tint" id="pendingApprovalCard">
+          <div class="kpi-header">
+            <span class="kpi-title warning-text">Pending Approval</span>
+          </div>
+          <div class="kpi-value warning-number" id="pendingApprovalCount">01</div>
+          <div class="kpi-subtext" id="pendingApprovalSub">Requires review</div>
+        </div>
+      </section>
+
+      <!-- Bottom Workspace Grid -->
+      <section class="workspace-grid">
+        <!-- Left: Active Workflow Card -->
+        <div class="card workflow-card">
+          <div class="card-top-row">
+            <div>
+              <span class="eyebrow">Active Workflow</span>
+              <h3 class="workflow-title" id="activeWorkflowTitle">E-Commerce Backend Scaffold</h3>
+            </div>
+            <span class="pill blue" id="workflowStatusBadge">
+              <span class="dot blue"></span> Running
+            </span>
+          </div>
+
+          <div class="pipeline-section">
+            <span class="section-caption">Agent Pipeline</span>
+            <div class="pipeline-track" id="agentPipeline">
+              <div class="pipeline-step completed" data-step="0">
+                <div class="step-circle">✓</div>
+                <span class="step-name">Master</span>
+                <span class="step-status">Completed</span>
+              </div>
+              <div class="pipeline-line completed"></div>
+
+              <div class="pipeline-step completed" data-step="1">
+                <div class="step-circle">✓</div>
+                <span class="step-name">Research</span>
+                <span class="step-status">Completed</span>
+              </div>
+              <div class="pipeline-line active"></div>
+
+              <div class="pipeline-step active" data-step="2">
+                <div class="step-circle">
+                  <span class="pulse-ring"></span>
+                  &lt;/&gt;
+                </div>
+                <span class="step-name">Coding</span>
+                <span class="step-status active-text">Active</span>
+              </div>
+              <div class="pipeline-line"></div>
+
+              <div class="pipeline-step queued" data-step="3">
+                <div class="step-circle">⚗</div>
+                <span class="step-name">Testing</span>
+                <span class="step-status">Queued</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span id="progressLabel">Task Progress — Coding Agent: Scaffold API endpoints (68%)</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 68%"></div>
+            </div>
+            <span class="progress-caption" id="progressCaption">Generating models.py, schemas.py, and routes/</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Approvals + Execution Logs -->
+        <div class="right-stack">
+          <!-- Approvals Card -->
+          <div class="card approval-card warning-tint" id="approvalActionCard">
+            <div class="approval-header">
+              <h4>Approvals</h4>
+              <p class="approval-subtitle" id="approvalHeadline">1 action needs your permission</p>
+            </div>
+            <p class="approval-desc" id="approvalDescription">
+              Coding Agent is requesting execution of <code>pytest tests/test_api.py</code> in isolated sandbox
+            </p>
+            <div class="approval-buttons" id="approvalControls">
+              <button type="button" class="btn-outline" id="reviewActionBtn">Review action &rarr;</button>
+              <div class="decision-group">
+                <button type="button" class="btn-approve" id="approveBtn">Approve</button>
+                <button type="button" class="btn-reject" id="rejectBtn">Reject</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Execution Logs Card -->
+          <div class="card logs-card">
+            <div class="logs-header">
+              <h4>Execution Logs</h4>
+              <span class="logs-subtitle">Latest agent activity and events</span>
+            </div>
+            <div class="log-feed" id="logFeed">
+              <div class="log-line">
+                <span class="log-time">14:10:</span>
+                <span class="log-agent">[Master]</span> Decomposed objective into 4 subtasks
+              </div>
+              <div class="log-line">
+                <span class="log-time">14:11:</span>
+                <span class="log-agent">[Research]</span> Retrieved FastAPI best practices
+              </div>
+              <div class="log-line">
+                <span class="log-time">14:12:</span>
+                <span class="log-agent">[Coding]</span> Writing routes/auth.py...
+              </div>
+            </div>
+            <a href="#logs" class="view-logs-link" id="viewLogsLink">View logs &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Simple Modal for Create Agent / Review Action -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
